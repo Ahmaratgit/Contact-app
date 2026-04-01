@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact App</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        keyframes: {
+          fadeIn: {
+            '0%': { opacity: '0', transform: 'translateY(20px)' },
+            '100%': { opacity: '1', transform: 'translateY(0)' },
+          }
+        },
+        animation: {
+          fadeIn: 'fadeIn 0.6s ease-out'
+        }
+      }
+    }
+  }
+</script>
+</head>
+
+<body class="bg-gray-100">
+
+  <nav class="bg-blue-600 text-white shadow">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+      
+      <h1 class="text-xl font-bold">
+        📇 Contact App
+      </h1>
+      
+      <p class="text-sm text-blue-100">
+        あなたのデータベースを管理するアプリ
+      </p>
+
+    </div>
+  </nav>
+
+  <!-- Container -->
+ <div class="max-w-3xl mx-auto mt-8 bg-white p-6 rounded-xl shadow 
+            animate-fadeIn">

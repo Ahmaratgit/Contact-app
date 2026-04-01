@@ -1,0 +1,41 @@
+<%- include('partials/header.ejs') %>
+<h1 class="text-3xl font-bold text-center text-gray-800 mb-6">
+  連絡先リスト
+</h1>
+
+<a href="/add" 
+   class="bg-blue-500 hover:bg-blue-600 hover:scale-105 
+          text-white px-4 py-2 rounded-lg shadow transition duration-200">
+   ＋ 追加
+</a>
+
+   <ul class="space-y-4">
+  <% contacts.forEach(contact => { %>
+   <li class="flex justify-between items-center bg-white p-4 rounded-xl shadow 
+           hover:shadow-lg hover:scale-105 transition duration-300">
+      <span class="font-semibold text-lg text-gray-800">
+        <%= contact.name %>
+      </span>
+
+      <div class="space-x-2">
+        <a href="/contact/<%= contact._id %>" 
+           class="bg-indigo-500 hover:bg-indigo-600 text-white px-3 py-1 rounded">
+           詳細
+        </a>
+
+        <a href="/edit/<%= contact._id %>" 
+           class="bg-yellow-400 hover:bg-yellow-500 text-black px-3 py-1 rounded">
+           編集
+        </a>
+
+<a href="/delete/<%= contact._id %>" 
+   class="bg-red-500 hover:bg-red-600 hover:animate-pulse 
+          text-white px-3 py-1 rounded" onclick="confirm('本当に削除しますか？')">
+   削除
+</a>
+      </div>
+
+    </li>
+  <% }) %>
+</ul>
+<%- include('partials/footer.ejs') %>

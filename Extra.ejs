@@ -1,0 +1,88 @@
+<!-- const express = require("express");
+const bodyParser = require("body-parser");
+const app = express();
+const mongoose = require('mongoose')
+const contact = require('./models/contacts.models')
+//DataBase Connection
+mongoose.connect('mongodb://127.0.0.1:27017/contacts-crud').then(()=>{
+    console.log("db has been connected")
+})
+
+
+
+
+app.set("view engine", "ejs");
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.static('public'))
+
+// In-memory database
+let contacts = [];
+
+// Home Page
+app.get("/", async (req, res) => {
+  try {
+    const contacts = await contact.find(); // MongoDB se data
+    res.render("home", { contacts  });
+  } catch (err) {
+    console.log(err.message);
+    res.send("Error fetching data");
+  }
+});
+
+// Add Contact Page
+app.get("/add", (req, res) => {
+  res.render("add-contact");
+});
+
+// Add Contact POST
+app.post("/add", (req, res) => {
+  const { name, phone, email } = req.body;
+  contacts.push({ id: Date.now(), name, phone, email });
+  res.redirect("/");
+});
+
+// Show Single Contact
+app.get("/contact/:id", async (req, res) => {
+  try {
+    console.log("ID:", req.params.id);
+
+    const contact = await Contact.findById(req.params.id);
+
+    console.log("FOUND CONTACT:", contact);
+
+    if (!contact) {
+      return res.send("Contact not found ❌");
+    }
+
+    res.render("show-contact", { contact });
+
+  } catch (err) {
+    console.log("ERROR:", err.message);
+    res.send(err.message);
+  }
+});
+
+// Update Page
+app.get("/edit/:id", (req, res) => {
+  const contact = contacts.findOne(c => c.id == req.params.id);
+  res.render("update-contact", { contact });
+});
+
+// Update POST
+app.post("/edit/:id", (req, res) => {
+  const contact = contacts.find(c => c.id == req.params.id);
+  contact.name = req.body.name;
+  contact.phone = req.body.phone;
+  contact.email = req.body.email;
+  res.redirect("/");
+});
+
+// Delete
+app.get("/delete/:id", (req, res) => {
+  contacts = contacts.filter(c => c.id != req.params.id);
+  res.redirect("/");
+});
+
+app.listen(3000, () => {
+  console.log("Server running on http://localhost:3000");
+}); -->
